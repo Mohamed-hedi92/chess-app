@@ -99,6 +99,12 @@ public class Board {
 
         if (!isLegalMove(from, to)) return new MoveResult(false, gameStatus, null);
 
+        // Ein Bauer darf sich nicht in einen König oder Bauern umwandeln
+        boolean isPromotion = piece.getType() == PieceType.PAWN && (to.row() == 0 || to.row() == 7);
+        if (isPromotion && (promotionType == PieceType.KING || promotionType == PieceType.PAWN)) {
+            return new MoveResult(false, gameStatus, null);
+        }
+
         // Prüfe ob es sich um eine Rochade handelt
         boolean isCastling = isCastlingMove(from, to);
 
@@ -129,8 +135,7 @@ public class Board {
             moveType = (to.col() > from.col()) ? MoveType.CASTLING_KINGSIDE : MoveType.CASTLING_QUEENSIDE;
         } else if (isEnPassant) {
             moveType = MoveType.EN_PASSANT;
-        } else if (piece.getType() == PieceType.PAWN &&
-                (to.row() == 0 || to.row() == 7)) {
+        } else if (isPromotion) {
             moveType = MoveType.PROMOTION;
         }
 
