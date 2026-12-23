@@ -12,6 +12,7 @@ Schach im Browser gegen einen selbst geschriebenen Computergegner. Zugregeln und
 
 - **Zugregeln:** Rochade, En passant, Bauernumwandlung, Schach, Matt und Patt
 - **Computergegner:** drei Stufen (Leicht, Mittel, Schwer), abschaltbar
+- **Eigenes Spiel:** jeder Besucher hat sein eigenes Brett
 - **Oberfläche:** mögliche Züge, geschlagene Figuren und Zughistorie, auch auf dem Handy
 
 ## 🚀 Starten
@@ -68,7 +69,7 @@ src/main/resources/static     gebaute React-Oberfläche
 
 ## Grenzen
 
-- Der Server hält nur ein Spiel im Speicher. Alle Besucher sehen dasselbe Brett.
+- Spiele liegen nur im Speicher. Nach einem Neustart oder zwei Stunden ohne Zug beginnt ein neues Spiel.
 - Remis durch Stellungswiederholung oder die 50-Züge-Regel wird nicht erkannt.
 
 ## Technik
