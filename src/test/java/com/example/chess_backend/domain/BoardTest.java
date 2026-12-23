@@ -174,6 +174,18 @@ class BoardTest {
             assertThat(board.getPiece(at("b8")).getType()).isEqualTo(chosen);
             assertThat(board.getPiece(at("b8")).getColor()).isEqualTo(Color.WHITE);
         }
+
+        @ParameterizedTest
+        @EnumSource(value = PieceType.class, names = {"KING", "PAWN"})
+        void rejectsKingAndPawn(PieceType chosen) {
+            Board board = pawnBeforePromotion();
+
+            MoveResult result = board.move(at("a7"), at("b8"), chosen);
+
+            assertThat(result.success()).isFalse();
+            assertThat(board.getPiece(at("a7")).getType()).isEqualTo(PieceType.PAWN);
+            assertThat(board.getCurrentTurn()).isEqualTo(Color.WHITE);
+        }
     }
 
     @Nested
