@@ -7,10 +7,15 @@ import com.example.chess_backend.domain.MoveResult;
 import com.example.chess_backend.domain.PieceType;
 import com.example.chess_backend.domain.Position;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.annotation.SessionScope;
 
 import java.util.List;
 
+/**
+ * Hält das Spiel eines Besuchers. Durch den Session-Scope hat jeder Browser sein eigenes Brett.
+ */
 @Service
+@SessionScope
 public class ChessService {
 
     private Board board = new Board();
