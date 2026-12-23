@@ -2,6 +2,8 @@
 
 Schach im Browser gegen einen selbst geschriebenen Computergegner. Zugregeln und Zugsuche sind reines Java, ohne Schachbibliothek.
 
+**[▶️ Live spielen](https://chess-app-ue6y.onrender.com/)** (der erste Aufruf kann etwas dauern, bis der Server wach ist)
+
 <p align="center">
   <img src="docs/screenshot.png" width="760" alt="Schachbrett mit markierten möglichen Zügen, Bot-Einstellungen und Zughistorie">
 </p>
